@@ -1,0 +1,58 @@
+# Number of independent error simulations
+runs: 60
+
+# cell1300 RF phase error parameters
+cell1300_rf_phase_sig: 0.1
+cell1300_rf_phase_bound: 0.2
+cell1300_rf_phase_mean: 0.0
+
+# cell1300 RF amplitude error parameters
+cell1300_rf_amp_sig: 0.002
+cell1300_rf_amp_bound: 0.004
+cell1300_rf_amp_mean: 0.0
+
+# cell197 RF phase error parameters
+cell197_rf_phase_sig: 0.05
+cell197_rf_phase_bound: 0.1
+cell197_rf_phase_mean: 0.0
+
+# cell197 RF amplitude error parameters
+cell197_rf_amp_sig: 0.001
+cell197_rf_amp_bound: 0.002
+cell197_rf_amp_mean: 0.0
+
+# trwave RF phase error parameters
+trwave_rf_phase_sig: 2
+trwave_rf_phase_bound: 4
+trwave_rf_phase_mean: 0.0
+
+# trwave RF amplitude error parameters
+trwave_rf_amp_sig: 0.002
+trwave_rf_amp_bound: 0.004
+trwave_rf_amp_mean: 0.0
+
+# Power supply (PS) amplitude error parameters
+ps_amp_sig: 0.001
+ps_amp_bound: 0.002
+ps_amp_mean: 0.0
+
+# Bend Power supply (PS) amplitude error parameters
+bend_amp_sig: 0.0009
+bend_amp_bound: 0.0018
+bend_amp_mean: 0.0
+
+# Laser longitudinal jitter parameters, unit: ps
+# Applied to INPUT 9 parts[7]: jitter_deg = jitter_ps * RUN_frequency_MHz * 360 * 1e-6
+laser_longi_jitter_sig: 2.5
+laser_longi_jitter_bound: 5
+laser_longi_jitter_mean: 0.0
+
+# Laser x jitter parameters, unit: cm; applied to INPUT 9 parts[10]
+laser_xjitter_sig: 0.01
+laser_xjitter_bound: 0.02
+laser_xjitter_mean: 0.0
+
+# Laser y jitter parameters, unit: cm; applied to INPUT 9 parts[11]
+laser_yjitter_sig: 0.01
+laser_yjitter_bound: 0.02
+laser_yjitter_mean: 0.0
