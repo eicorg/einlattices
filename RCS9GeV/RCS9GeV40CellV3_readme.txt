@@ -24,7 +24,8 @@ Optics (MAD-X 5.09.01; Tao agrees on Q, chromaticity and C):
 
 Files: .madx is the master; .twiss, _survey.dat and .seq are its outputs. .bmad is the Bmad version.
 .lte was translated from the .bmad with Bmad's bmad_to_mad_sad_elegant (ECOL apertures); its total length
-was checked (1509.153069 m), but it was not run in ELEGANT.
+is 1509.153069 m. ELEGANT 2026.4.0 twiss on the .lte: Q = 26.200231 / 27.437530, beta max = 56.288 / 38.792 m,
+Dx max = 0.9033 m (same as MAD-X); chromaticity 0.993 / 1.074 (code-dependent, see above).
 
 Verification (BEAMBOT): dynamic aperture with errors (seeds 200-202), worst case 4.76 sigma
 (4.13 sigma for the previous 0.71 m large-bore version).
