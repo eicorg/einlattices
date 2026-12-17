@@ -1,79 +1,170 @@
 !-------------------------------------------------------
-! Call files
+! LTR_dump.bmad  -  gun (pre-injector) straight to the dump, no BAR.
+! Standalone: beam parameters inlined, no tao.init or other file needed.
+!-------------------------------------------------------
 
-call, file = beam_pre_inj.bmad
-call, file = RCS_lattice.bmad
+! Initial beam parameters (inlined from beam_pre_inj.bmad)
+parameter[geometry] = Open            
 
-!--------------------------------------------------------------------------------
-!LTR
+parameter[p0c]                      = 7.49999825920029E8
+parameter[particle]                 = Electron
+parameter[no_end_marker]          =  T
 
-!ltr segments
-ltr_pip01: PIPE, L = 2.5
-ltr_pip02: PIPE, L = 1.5
-ltr_pip03: PIPE, L = 2.3
-ltr_pip04: PIPE, L = 0.3
-ltr_pip05: PIPE, L = 21.8
-ltr_pip06: PIPE, L = 0.3 !P2
-ltr_dump_pip: PIPE, L = 3.605158
+BEGINNING[BETA_A] =  1.97
+BEGINNING[ALPHA_A] =  0.38
+BEGINNING[BETA_B] =  8.93
+BEGINNING[ALPHA_B] =  -1.47
 
-!elements
-ltr_qua00: Quadrupole, L = 0.30, aperture = 0.01816, aperture_type = Elliptical
-ltr_cor00: KICKER, L = 0.23
-ltr_cor00_s: KICKER, L = 0.11 !short corrector
-ltr_bpm00: MONITOR, L = 0.1
+BEGINNING[eta_x] =  0.0165
+BEGINNING[etap_x] = -0.011
 
-!Markers
+BEGINNING[eta_y] = 0.0
+BEGINNING[etap_y] =  0.0
+
+!-------------------------------------------------------
+! Element definitions
+!-------------------------------------------------------
+
+! Quadrupoles (section_1/section_2, unchanged from LTR_main_s.bmad)
+ltr_qua05: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = -3.468785164
+ltr_qua06: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 =  4.116425185
+ltr_qua01: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = 0
+ltr_qua02: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = 0
+ltr_qua03: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = 0
+ltr_qua04: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = 0
+
+ltr_dump_qua01: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = -2.48740391004008821E+000
+ltr_dump_qua02: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = -7.72103242400441064E-002
+ltr_dump_qua03: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 =  5.00000000000000000E+000
+
+! Correctors
+ltr_cor00:   KICKER, L = 0.30436
+ltr_cor05: ltr_cor00
+ltr_cor06: ltr_cor00
+ltr_cor01: ltr_cor00
+ltr_cor02: ltr_cor00
+ltr_cor03: ltr_cor00
+ltr_cor04: ltr_cor00
+
+! BPMs
+ltr_bpm00: MONITOR, L = 0.1016
+
+! Screens (15cm flange-to-flange, screen centered; zero-length monitor at the
+! the flange-to-flange element's end)
+ltr_scr00: MONITOR, L = 0
+ltr_scr05: ltr_scr00
+ltr_scr06: ltr_scr00
+ltr_bcm00: MONITOR, L = 0.07454  ! beam current monitor, zero length; bcm_dr on each side
+ltr_bcm01: ltr_bcm00
+ltr_bcm02: ltr_bcm00
+ltr_bcm03: ltr_bcm00
+ltr_scr01: ltr_scr00
+ltr_scr02: ltr_scr00
+ltr_scr03: ltr_scr00
+ltr_bpm05: ltr_bpm00
+ltr_bpm06: ltr_bpm00
+ltr_bpm07: ltr_bpm00
+ltr_bpm01: ltr_bpm00
+ltr_bpm02: ltr_bpm00
+ltr_bpm03: ltr_bpm00
+ltr_bpm04: ltr_bpm00
+ltr_dump_bpm01: ltr_bpm00
+ltr_dump_scr01: ltr_scr00
+
+! Dipoles
+! ltr_dip01: dump bend (vertical, ref_tilt=pi/2), same element position as
+! LTR_main_s.bmad's inert (ANGLE=0) ltr_dip01 right after p2 -- old
+! generation called this ltr_dip03.
+ltr_dip01: RBEND, L = 0.8, ANGLE = 0.37, ref_tilt = pi/2
+
+! Markers
 ltr_mark_beg: MARKER
-ltr_mark_p1: MARKER
-ltr_mark_mid: MARKER, SUPERIMPOSE, REF = ltr_pip05, OFFSET=0, REF_ORIGIN=CENTER, ELE_ORIGIN=CENTER
-ltr_mark_p2: MARKER
+ltr_mark_p1:  MARKER
+ltr_mark_mid: MARKER
+ltr_mark_p2:  MARKER
 
+!-------------------------------------------------------
+! Drifts
+!-------------------------------------------------------
 
+dr013: Drift, L = 0.032020  ! → ltr_qua05
+dr014: Drift, L = 0.200000  ! → ltr_qua06
+dr015: Drift, L = 0.300000  ! end of section_1
+! Section_2 (bypass) screen-station drifts -- named/shared by purpose so
+! repeated-length gaps don't get lost as anonymous drNNN numbers.
+reserve_dr: Drift, L = 2.400000  ! reserved clearance at p1 and p2 ends
+screen_dr:  Drift, L = 0.075000  ! half the 15cm screen envelope, both sides of every screen
+scr_cor_dr: Drift, L = 0.060000  ! screen -> corrector clearance
+scr_bpm_dr: Drift, L = 0.050000  ! bpm <-> screen clearance
+zone2_dr:   Drift, L = 7.769040  ! scr02 -> cor06 (zone 2 interior)
+dr062:      Drift, L = 7.617440  ! cor05 -> bpm06 (zone 1 interior)
+bcm_dr:    Drift, L = 0.025000  ! half of the 5cm clearance around each beam current monitor
+dr022: Drift, L = 0.162730  ! → ltr_dip01 (same as LTR_main_s.bmad)
+dr022p: Drift, L = 0.012730  ! p2 -> ltr_bcm02 clearance (ICT2 moved 5 cm away from D2)
 
-!ltr quads
-ltr_qua01: ltr_qua00, K1 =  4.361973027, superimpose, ref = ltr_pip01, offset=0.2, ref_origin=beginning, ele_origin=beginning	!
-ltr_qua02: ltr_qua00, K1 =  -1.587890151, superimpose, ref = ltr_pip01, offset=0.7, ref_origin=beginning, ele_origin=beginning	!
-ltr_qua03: ltr_qua00, K1 =  -0.6530219039, superimpose, ref = ltr_pip01, offset=1.5, ref_origin=beginning, ele_origin=beginning	!
-ltr_qua04: ltr_qua00, K1 =  -2.570812373, superimpose, ref = ltr_pip01, offset=2.0, ref_origin=beginning, ele_origin=beginning	!
-ltr_qua05: ltr_qua00, K1 = 1.290598591, superimpose, ref = ltr_pip02, offset=0.2, ref_origin=beginning, ele_origin=beginning	!
-ltr_qua06: ltr_qua00, K1 = 3.259656151, superimpose, ref = ltr_pip02, offset=1.0, ref_origin=beginning, ele_origin=beginning	!
-ltr_qua07: ltr_qua00, K1 = -4.953182883, superimpose, ref = ltr_pip03, offset=0.2, ref_origin=beginning, ele_origin=beginning
-ltr_qua08: ltr_qua00, K1 = 3.561972165, superimpose, ref = ltr_pip03, offset=0.7, ref_origin=beginning, ele_origin=beginning
-ltr_qua09: ltr_qua00, K1 = -3.468785164, superimpose, ref = ltr_pip03, offset=1.5, ref_origin=beginning, ele_origin=beginning
-ltr_qua10: ltr_qua00, K1 = 4.116425185, superimpose, ref = ltr_pip03, offset=2.0, ref_origin=beginning, ele_origin=beginning
-!dump quads
-ltr_dump_qua01: ltr_qua00, K1 = 0.4730502544, superimpose, ref = ltr_dump_pip, offset=1.15, ref_origin=beginning, ele_origin=beginning
-ltr_dump_qua02: ltr_qua00, K1 = -4.62270334, superimpose, ref = ltr_dump_pip, offset=1.65, ref_origin=beginning, ele_origin=beginning
-ltr_dump_qua03: ltr_qua00, K1 = 5.963940341, superimpose, ref = ltr_dump_pip, offset=2.15, ref_origin=beginning, ele_origin=beginning
+! Dump tail (translated from old LTR_dump.bmad's ltr_dump_pip superimpose
+! offsets: 1.15 -> qua01(0.3) -> 0.2 -> qua02(0.3) -> 0.2 -> qua03(0.3)
+! -> 0.95 -> bpm01(0.1) -> 0.105158, summing to 3.605158 exactly)
+dr052: Drift, L = 1.150000  ! → ltr_dump_qua01
+dr053: Drift, L = 0.200000  ! → ltr_dump_qua02
+dr054: Drift, L = 0.200000  ! → ltr_dump_qua03
+dr055: Drift, L = 0.200000  ! → ltr_dump_bpm01 (moved up next to ltr_dump_qua03)
+dr057: Drift, L = 0.623400  ! bpm01 → screen_dr (screen centered where the BPM used to be)
+dr056: Drift, L = 0.080158  ! end of dump line
 
-!ltr corr
-ltr_cor01: ltr_cor00, superimpose, ref = ltr_pip01, offset=1.0+0.06, ref_origin=beginning, ele_origin=beginning
-ltr_cor02: ltr_cor00, superimpose, ref = ltr_pip02, offset=0.5+0.06, ref_origin=beginning, ele_origin=beginning
-ltr_cor03: ltr_cor00, superimpose, ref = ltr_pip03, offset=1.0+0.06, ref_origin=beginning, ele_origin=beginning
-ltr_cor04: ltr_cor00, superimpose, ref = ltr_pip05, offset=1.0+0.06, ref_origin=beginning, ele_origin=beginning
-ltr_cor05: ltr_cor00, superimpose, ref = ltr_pip05, offset=20.3+0.06, ref_origin=beginning, ele_origin=beginning
+dr001: Drift, L = 0.105230  ! → ltr_qua01
+dr001a: Drift, L = 0.105230  ! start -> ltr_bcm01 (ICT1, before the screen)
+dr001b: Drift, L = 0.335000  ! after ltr_scr05 → ltr_qua01
+dr002: Drift, L = 0.110000  ! → ltr_cor01
+dr003: Drift, L = 0.050000  ! → ltr_bpm01
+dr004: Drift, L = 0.694040  ! → ltr_qua02
+dr005: Drift, L = 0.110000  ! → ltr_cor02
+dr006: Drift, L = 0.050000  ! → ltr_bpm02
+dr007: Drift, L = 0.694040  ! → ltr_qua03
+dr008: Drift, L = 0.110000  ! → ltr_cor03
+dr009: Drift, L = 0.050000  ! → ltr_bpm03
+dr010: Drift, L = 0.694040  ! → ltr_qua04
+dr011: Drift, L = 0.022020  ! → ltr_cor04
+dr012: Drift, L = 0.040000  ! → ltr_bpm04
 
+!-------------------------------------------------------
+! Line definitions
+!-------------------------------------------------------
 
-!ltr bpm
-ltr_bpm01: ltr_bpm00, superimpose, ref = ltr_pip01, offset=1.0+0.06+0.28, ref_origin=beginning, ele_origin=beginning
-ltr_bpm02: ltr_bpm00, superimpose, ref = ltr_pip02, offset=0.5+0.06+0.28, ref_origin=beginning, ele_origin=beginning
-ltr_bpm03: ltr_bpm00, superimpose, ref = ltr_pip03, offset=1.0+0.06+0.28, ref_origin=beginning, ele_origin=beginning
-ltr_bpm04: ltr_bpm00, superimpose, ref = ltr_pip05, offset=1.0+0.06+0.28, ref_origin=beginning, ele_origin=beginning
-ltr_bpm05: ltr_bpm00, superimpose, ref = ltr_pip05, offset=10.85, ref_origin=beginning, ele_origin=beginning
-ltr_bpm06: ltr_bpm00, superimpose, ref = ltr_pip05, offset=20.3+0.06+0.28, ref_origin=beginning, ele_origin=beginning
-ltr_dump_bpm01: ltr_bpm00, superimpose, ref = ltr_dump_pip, offset=3.4, ref_origin=beginning, ele_origin=beginning
+section_1: LINE = (
+  ltr_mark_beg,
+  dr001a, bcm_dr, ltr_bcm01, bcm_dr, dr001, screen_dr, ltr_scr05, screen_dr, dr001b, ltr_qua01, dr002, ltr_bpm01, dr003, ltr_cor01,
+  dr004, ltr_qua02, dr005, ltr_bpm02, dr006, ltr_cor02,
+  dr007, ltr_qua03, dr008, ltr_bpm03, dr009, ltr_cor03,
+  dr010, ltr_qua04, dr011, ltr_bpm04, dr012, ltr_cor04,
+  dr013, ltr_qua05, dr014, ltr_qua06,
+  dr015, ltr_mark_p1 )
 
-!ltr dipoles
-ltr_dip01: RBEND, L = 0.4, ANGLE = 0.07
-ltr_dip02: RBEND, L = 0.4, ANGLE = -0.07
-ltr_dip03: RBEND, L = 0.8, ANGLE = 0.37, ref_tilt=pi/2
+section_2: LINE = (
+  reserve_dr, screen_dr, ltr_scr01, screen_dr,
+  scr_bpm_dr, ltr_bpm05, scr_bpm_dr, ltr_cor05,
+  dr062,
+  ltr_bpm06, scr_bpm_dr, screen_dr, ltr_scr02, screen_dr,
+  zone2_dr, ltr_bpm07, scr_bpm_dr,
+  ltr_cor06, scr_bpm_dr, screen_dr, ltr_scr03, screen_dr, reserve_dr )
 
-
-section_1: LINE = ( ltr_mark_beg, ltr_pip01, ltr_dip01, ltr_pip02, ltr_dip02, ltr_pip03, ltr_pip04, ltr_mark_p1 ) !preinjector to P1
-section_2: LINE = ( ltr_pip05 )	!P1 to P2
-section_dump: LINE = (ltr_mark_p2, ltr_pip06, ltr_dip03, ltr_dump_pip) ! to the dump!!!
-
+section_dump: LINE = (
+  ltr_mark_p2,
+  dr022p, bcm_dr, ltr_bcm02, bcm_dr, dr022, ltr_dip01,
+  dr052, ltr_dump_qua01,
+  dr053, ltr_dump_qua02,
+  dr054, ltr_dump_qua03,
+  dr055, ltr_dump_bpm01,
+  dr057, screen_dr, ltr_dump_scr01, screen_dr,
+  dr056 )
 
 LTR_DUMP: line = ( section_1, section_2, section_dump )
 
 use, LTR_DUMP
+
+ LTR_QUA01[K1] = -5.65703741092780543E-01
+ LTR_QUA02[K1] = -4.03075398308218313E-01
+ LTR_QUA03[K1] = 3.41314781698136915E+00
+ LTR_QUA04[K1] = 2.07043626524089891E-01
+ LTR_QUA05[K1] = -4.04716712260876132E+00
+ LTR_QUA06[K1] = 4.07448785562722282E+00

@@ -1,0 +1,263 @@
+!-------------------------------------------------------
+! LTR_full_40.bmad  -  full LTR line, beginning to the RCS injection point (LTR_COMPLETE), 40-cell RCS.
+! Standalone: beam parameters inlined, no tao.init or other file needed.
+!-------------------------------------------------------
+
+! Initial beam parameters (inlined from beam_pre_inj.bmad)
+parameter[geometry] = Open            
+
+parameter[p0c]                      = 7.49999825920029E8
+parameter[particle]                 = Electron
+parameter[no_end_marker]          =  T
+
+BEGINNING[BETA_A] =  1.97
+BEGINNING[ALPHA_A] =  0.38
+BEGINNING[BETA_B] =  8.93
+BEGINNING[ALPHA_B] =  -1.47
+
+BEGINNING[eta_x] =  0.0165
+BEGINNING[etap_x] = -0.011
+
+BEGINNING[eta_y] = 0.0
+BEGINNING[etap_y] =  0.0
+
+!-------------------------------------------------------
+! Element definitions
+!-------------------------------------------------------
+
+! Quadrupoles
+ltr_qua05: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = -3.468785164
+ltr_qua06: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 =  4.116425185
+ltr_qua07: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 =  1.54296599700426595E+00
+ltr_qua08: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = -1.63059785259481904E+00
+ltr_qua09: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 =  4.47519941391810228E-01
+ltr_qua10: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 =  7.84975336834325188E-01
+ltr_qua11: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = -9.64768201951534343E-01
+! Injection quads (larger aperture)
+ltr_qua12: Quadrupole, L = 0.3, aperture_type = elliptical, aperture = 18.16e-3, K1 = 1.57510041514645494E+00
+ltr_qua13: Quadrupole, L = 0.3, aperture_type = elliptical, aperture = 18.16e-3, K1 = -2.03686239065294927E+00
+ltr_qua14: Quadrupole, L = 0.3, aperture_type = elliptical, aperture = 18.16e-3, K1 = 1.09450279197772349E+00
+ltr_qua15: Quadrupole, L = 0.3, aperture_type = elliptical, aperture = 18.16e-3, K1 = 2.00160482356693925E-01
+! Quads 1-4
+ltr_qua01: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = 0
+ltr_qua02: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = 0
+ltr_qua03: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = 0
+ltr_qua04: Quadrupole, L = 0.3, aperture = 0.01816, aperture_type = Elliptical, K1 = 0
+
+! Correctors
+ltr_cor00:   KICKER, L = 0.30436
+ltr_cor00_s: KICKER, L = 0.11
+ltr_cor05: ltr_cor00
+ltr_cor06: ltr_cor00
+ltr_cor07: ltr_cor00
+ltr_cor08: ltr_cor00
+ltr_cor09: ltr_cor00
+ltr_cor10: ltr_cor00
+ltr_cor11: ltr_cor00
+ltr_cor12: ltr_cor00
+ltr_cor14: ltr_cor00
+ltr_cor13: ltr_cor00_s
+ltr_cor01: ltr_cor00
+ltr_cor02: ltr_cor00
+ltr_cor03: ltr_cor00
+ltr_cor04: ltr_cor00
+
+! BPMs
+ltr_bpm00: MONITOR, L = 0.1016
+
+! Screens (15cm flange-to-flange, screen centered; zero-length monitor at the
+! the flange-to-flange element's end)
+ltr_scr00: MONITOR, L = 0
+ltr_scr05: ltr_scr00
+ltr_scr06: ltr_scr00
+ltr_bcm00: MONITOR, L = 0.07454  ! beam current monitor, zero length; bcm_dr on each side
+ltr_bcm01: ltr_bcm00
+ltr_bcm02: ltr_bcm00
+ltr_bcm03: ltr_bcm00
+ltr_scr01: ltr_scr00
+ltr_scr02: ltr_scr00
+ltr_scr03: ltr_scr00
+ltr_scr04: ltr_scr00
+ltr_bpm05: ltr_bpm00
+ltr_bpm06: ltr_bpm00
+ltr_bpm07: ltr_bpm00
+ltr_bpm08: ltr_bpm00
+ltr_bpm09: ltr_bpm00
+ltr_bpm10: ltr_bpm00
+ltr_bpm11: ltr_bpm00
+ltr_bpm12: ltr_bpm00
+ltr_bpm13: ltr_bpm00
+ltr_bpm14: ltr_bpm00
+ltr_bpm15: ltr_bpm00
+ltr_bpm16: ltr_bpm00
+ltr_bpm17: ltr_bpm00
+ltr_bpm01: ltr_bpm00
+ltr_bpm02: ltr_bpm00
+ltr_bpm03: ltr_bpm00
+ltr_bpm04: ltr_bpm00
+
+! Dipoles
+ltr_dip01: RBEND, L = 0.8
+
+! Penner merger SBENDs (controlled by O_MG overlay)
+ltr_dip02: SBEND, L = 0.8, aperture_type = elliptical, aperture = 18.16e-3
+ltr_dip03: SBEND, L = 0.8, aperture_type = elliptical, aperture = 18.16e-3
+ltr_dip04: SBEND, L = 0.8, aperture_type = elliptical, aperture = 18.16e-3
+
+! Markers
+ltr_mark_beg: MARKER
+ltr_mark_p1:  MARKER
+ltr_mark_mid: MARKER
+ltr_mark_p2:  MARKER
+
+! Injection patch
+ltr_pat01: patch, x_offset = -6.5E-3, x_pitch = 2.0E-3
+ltr_pat01[X_OFFSET] =  3.63800000000000026E-02
+ltr_pat01[X_PITCH]  = -4.93801903218131933E-03
+
+! Injection kicker
+
+!-------------------------------------------------------
+! Modified Penner bend merger overlay
+!-------------------------------------------------------
+
+O_MG: overlay = {
+  ltr_dip02[G]:  gg,
+  ltr_dip03[G]: -gg,
+  ltr_dip04[G]:  gg,
+  ltr_dip02[E1]: gg*0.8*0.5,
+  ltr_dip02[E2]: gg*0.8*0.5,
+  ltr_dip03[E1]: -0.5*gg*0.8,
+  ltr_dip03[E2]: -0.5*gg*0.8,
+  ltr_dip04[E1]: gg*0.8*0.5,
+  ltr_dip04[E2]: gg*0.8*0.5},
+  var = {gg},
+  gg = -1.90690761784588297E-001
+
+O_MG[GG] = 1.90177017059135728E-01
+
+!-------------------------------------------------------
+! Drifts
+!-------------------------------------------------------
+
+dr013: Drift, L = 0.032020  ! → ltr_qua05
+dr014: Drift, L = 0.200000  ! → ltr_qua06
+dr015: Drift, L = 0.300000  ! end of section_1
+! Section_2 (bypass) screen-station drifts -- named/shared by purpose so
+! repeated-length gaps don't get lost as anonymous drNNN numbers.
+reserve_dr: Drift, L = 2.400000  ! reserved clearance at p1 and p2 ends
+screen_dr:  Drift, L = 0.075000  ! half the 15cm screen envelope, both sides of every screen
+scr_cor_dr: Drift, L = 0.060000  ! screen -> corrector clearance
+scr_bpm_dr: Drift, L = 0.050000  ! bpm <-> screen clearance
+zone2_dr:   Drift, L = 7.769040  ! scr02 -> cor06 (zone 2 interior)
+dr062:      Drift, L = 7.617440  ! cor05 -> bpm06 (zone 1 interior)
+bcm_dr:    Drift, L = 0.025000  ! half of the 5cm clearance around each beam current monitor
+dr022: Drift, L = 0.162730  ! → ltr_dip01
+dr022p: Drift, L = 0.012730  ! p2 -> ltr_bcm02 clearance (ICT2 moved 5 cm away from D2)
+dr023: Drift, L = 3.060000  ! → ltr_cor07
+dr024: Drift, L = 0.050000  ! → ltr_bpm08
+dr025: Drift, L = 2.548040  ! → ltr_qua07
+dr026: Drift, L = 0.200000  ! → ltr_qua08
+dr027: Drift, L = 0.110000  ! → ltr_cor08
+dr028: Drift, L = 0.050000  ! → ltr_bpm09
+dr029a: Drift, L = 8.895040  ! → ltr_scr04 (screen_dr) -- ltr_scr04 centered at s = 46.7 m
+dr029b: Drift, L = 3.209000  ! after ltr_scr04 → ltr_bpm10   (dr029a + 2*screen_dr + dr029b = 12.28)
+dr030a: Drift, L = 0.110000  ! qua09 → ltr_bpm10
+dr030b: Drift, L = 0.050000  ! ltr_bpm10 → ltr_cor09
+dr030: Drift, L = 0.534040  ! → ltr_qua10
+dr031: Drift, L = 0.110000  ! → ltr_cor10
+dr032: Drift, L = 0.050000  ! → ltr_bpm11
+dr033: Drift, L = 0.534040  ! → ltr_qua11
+dr034: Drift, L = 0.200000  ! end of section_3
+dr035: Drift, L = 0.434040  ! → ltr_bpm12
+dr036: Drift, L = 0.050000  ! → ltr_cor11
+dr037: Drift, L = 0.110000  ! → ltr_dip02
+dr038: Drift, L = 0.050000  ! → ltr_bpm13
+dr039: Drift, L = 1.194040  ! → ltr_cor12
+dr040: Drift, L = 0.100000  ! → ltr_qua12
+dr041: Drift, L = 0.348400  ! → ltr_bpm14
+dr042: Drift, L = 0.350000  ! → ltr_qua13
+dr043: Drift, L = 0.350000  ! → ltr_dip03
+dr044: Drift, L = 0.026400  ! → ltr_bpm15
+dr045: Drift, L = 0.200000  ! → ltr_qua14
+dr046: Drift, L = 0.040327  ! → ltr_cor14
+dr047: Drift, L = 0.040000  ! → ltr_bpm16
+dr048: Drift, L = 0.050327  ! → ltr_qua15
+dr052: Drift, L = 0.001400  ! → ltr_cor13 (relocated)
+dr053: Drift, L = 0.110600  ! → ltr_qua14
+dr054a: Drift, L = 0.731700  ! → ltr_scr06 (screen_dr)
+dr054b: Drift, L = 0.730100  ! after ltr_scr06 → ltr_bpm17
+dr051: Drift, L = 0.100460  ! → ltr_dip04
+dr051b: Drift, L = 0.075000  ! extra clearance, ltr_bcm03 -> ltr_dip04 (10 cm to the septum)
+
+dr001: Drift, L = 0.105230  ! → ltr_qua01
+dr001a: Drift, L = 0.105230  ! start -> ltr_bcm01 (ICT1, before the screen)
+dr001b: Drift, L = 0.335000  ! after ltr_scr05 → ltr_qua01
+dr002: Drift, L = 0.110000  ! → ltr_cor01
+dr003: Drift, L = 0.050000  ! → ltr_bpm01
+dr004: Drift, L = 0.694040  ! → ltr_qua02
+dr005: Drift, L = 0.110000  ! → ltr_cor02
+dr006: Drift, L = 0.050000  ! → ltr_bpm02
+dr007: Drift, L = 0.694040  ! → ltr_qua03
+dr008: Drift, L = 0.110000  ! → ltr_cor03
+dr009: Drift, L = 0.050000  ! → ltr_bpm03
+dr010: Drift, L = 0.694040  ! → ltr_qua04
+dr011: Drift, L = 0.022020  ! → ltr_cor04
+dr012: Drift, L = 0.040000  ! → ltr_bpm04
+
+!-------------------------------------------------------
+! Line definitions
+!-------------------------------------------------------
+
+section_1: LINE = (
+  ltr_mark_beg,
+  dr001a, bcm_dr, ltr_bcm01, bcm_dr, dr001, screen_dr, ltr_scr05, screen_dr, dr001b, ltr_qua01, dr002, ltr_bpm01, dr003, ltr_cor01,
+  dr004, ltr_qua02, dr005, ltr_bpm02, dr006, ltr_cor02,
+  dr007, ltr_qua03, dr008, ltr_bpm03, dr009, ltr_cor03,
+  dr010, ltr_qua04, dr011, ltr_bpm04, dr012, ltr_cor04,
+  dr013, ltr_qua05, dr014, ltr_qua06,
+  dr015, ltr_mark_p1 )
+
+section_2: LINE = (
+  reserve_dr, screen_dr, ltr_scr01, screen_dr,
+  scr_bpm_dr, ltr_bpm05, scr_bpm_dr, ltr_cor05,
+  dr062,
+  ltr_bpm06, scr_bpm_dr, screen_dr, ltr_scr02, screen_dr,
+  zone2_dr, ltr_bpm07, scr_bpm_dr,
+  ltr_cor06, scr_bpm_dr, screen_dr, ltr_scr03, screen_dr, reserve_dr )
+
+section_3: LINE = (
+  ltr_mark_p2,
+  dr022p, bcm_dr, ltr_bcm02, bcm_dr, dr022, ltr_dip01,
+  dr023, ltr_bpm08, dr024, ltr_cor07,
+  dr025, ltr_qua07, dr026, ltr_qua08,
+  dr027, ltr_bpm09, dr028, ltr_cor08,
+  dr029a, screen_dr, ltr_scr04, screen_dr, dr029b, ltr_qua09,
+  dr030a, ltr_bpm10, dr030b, ltr_cor09, dr030, ltr_qua10,
+  dr031, ltr_bpm11, dr032, ltr_cor10,
+  dr033, ltr_qua11, dr034 )
+
+section_4: LINE = (
+  dr035, ltr_bpm12, dr036, ltr_cor11,
+  dr037, ltr_dip02,
+  dr038, ltr_bpm13, dr039, ltr_cor12,
+  dr040, ltr_qua12, dr041, ltr_bpm14,
+  dr042, ltr_qua13,
+  dr043, ltr_dip03,
+  dr044, ltr_bpm15, dr052, ltr_cor13,
+  dr053, ltr_qua14,
+  dr046, ltr_bpm16, dr047, ltr_cor14,
+  dr048, ltr_qua15, dr054a, screen_dr, ltr_scr06, screen_dr, dr054b, ltr_bpm17, dr051, bcm_dr, ltr_bcm03, bcm_dr, dr051b, ltr_dip04,
+  ltr_pat01 )
+
+LTR_COMPLETE: line = ( section_1, section_2, section_3, section_4 )
+
+use, LTR_COMPLETE
+
+ LTR_QUA01[K1] = -5.65703741092780543E-01
+ LTR_QUA02[K1] = -4.03075398308218313E-01
+ LTR_QUA03[K1] = 3.41314781698136915E+00
+ LTR_QUA04[K1] = 2.07043626524089891E-01
+ LTR_QUA05[K1] = -4.04716712260876132E+00
+ LTR_QUA06[K1] = 4.07448785562722282E+00
+
