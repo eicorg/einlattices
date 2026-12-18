@@ -1,0 +1,61 @@
+no_digested
+
+parameter[geometry] = Open            
+
+parameter[p0c]                      =  18e9
+parameter[particle]                 = Electron
+parameter[no_end_marker]          =  T
+bmad_com[radiation_damping_on] = T
+beginning[x_position]     =  4.19225181275168666E+002
+beginning[z_position]     =  9.86967357259725873E+001
+beginning[theta_position] =  3.12195769950485635E+000
+beginning[s]        =  7.50559360280048395E+002
+beginning[ref_time] =  2.50359712014466283E-006
+
+beginning[beta_a]       =  3.31513249775898444E+000
+beginning[alpha_a]      = -9.00287611551794376E-001
+beginning[eta_x]        = -2.54323470964203172E-002
+beginning[etap_x]       =  1.96361555201104224E-002
+beginning[beta_b]       =  1.08266987217226962E+001
+beginning[alpha_b]      =  2.35759904738644055E+000
+beginning[dbeta_dpz_a]  = -6.49149376461100047E+000
+beginning[dbeta_dpz_b]  = -5.12014764995427640E+001
+beginning[dalpha_dpz_a] =  9.98732609232222401E+000
+beginning[dalpha_dpz_b] = -6.66275485744272089E+000
+beginning[deta_dpz_x]   =  2.16733795131835549E+000
+beginning[detap_dpz_x]  = -2.14756278473990370E-002
+particle_start[x]  =  1.35515482284472651E-008
+particle_start[px] =  5.01562961365836931E-010
+particle_start[z]  =  2.72641313264372095E-006
+particle_start[pz] = -2.00428770111646394E-007
+particle_start[t]  =  2.50359711105033225E-006
+
+ BEGINNING[X_POSITION] = -1.04131094383006669E+002
+ BEGINNING[Y_POSITION] =  0.00000000000000000E+000   ! Not used in optimizing
+ BEGINNING[Z_POSITION] =  6.65524057498866568E+002
+ BEGINNING[THETA_POSITION] = -2.22821988908946000E+000
+
+
+!-------------------------------------------------------
+! Files
+!-------------------------------------------------------
+
+call, file = RCS80_261204_es.bmad
+call, file = rte_261210.bmad
+
+
+!-------------------------------------------------------
+! Extraction things (turn on kickers, modify septa)
+!-------------------------------------------------------
+
+ EL_SEP01[DG] =  1.60085232756226371E-004
+ EL_SEP02[DG] =  1.36672430073763422E-004
+ O_K_RCSEXT[KICK] = -8.99586616422830927E-004
+
+
+!-------------------------------------------------------
+! Use
+!-------------------------------------------------------
+
+use, RTE_COMPLETE
+

@@ -1,0 +1,266 @@
+! einlattices RCSV6S1 (published 2026-12-17) = BEAMBOT working lattice RCSV6S1_LB81 (LatticeDevelopment/RCSV6S1_PoleTip_2026_12_07, commit a865c3b). Internal names in the history below are BEAMBOT working names; the internal Nov-2026 "RCSV6S1" (0.71 m large-bore quads) was never published.
+! 2026-12-09 RCSV6S1_LB81: all large-bore straight quads (MQF21, MQD11, MQD21, MQF11_LB, QDS_LB, QFS_LB; 11 per straight)
+!   lengthened 0.71 -> 0.81 m and bore radius 50 -> 53 mm (106 mm gap). Each quad grows downstream; all drifts kept,
+!   so each straight is 1.10 m longer. ESR-commensurate circumference: C = C_ESR * 2976/7560 (ESRVersion-7.0, C_ESR =
+!   3833.941107 m, h_ESR = 7560), so ESR:RCS = 315:124 and f_RF = 591.149 MHz, the ESR frequency. MQA4 lengthened
+!   0.0023905726 m (x4 per straight) to reach it; h 2971 -> 2976. C = 1509.233959 m.
+!   Six straight families rematched (MUX=1.5648255, MUY=1.0, arc-cell periodic twiss at MEND), minimizing the peak |k1|
+!   with beta <= 75/47 m; sextupoles refit to DQ=1/1. Peak pole tip (18 GeV, r=53 mm) 0.794 T (RCSV6S1: 0.912 T at 53 mm).
+lbl = 0.81;   ! large-bore straight quad length (2026-12-09)
+mqa4pad = 0.0023905726;   ! ESR-commensurate length (2026-12-09)
+hrf = 2976;   ! ESR-commensurate: C = C_ESR*2976/7560, f_RF = ESR 591.149 MHz (2026-12-09)
+! 2026-11-29 Kickers_2026_11_29: Kirsten's kicker/septum update (2026-11-24) applied to the 2026-11-18 StraightBPM lattice.
+!   Extraction: 3 x 0.8 m kickers -> 4 x 0.6 m, all between MQD11 and MQF21. Injection kicker IS_HKI01 0.8 -> 0.25 m (centre held).
+!   Injection septum MQA_US 1.0 -> 0.8 m (downstream end held). Her es_pip01_e omitted the -0.24 m MQF21 large-bore offset; restored here.
+!   Quad positions, circumference, tunes and optics unchanged.
+! 2026-11-18: straight-section BPMs moved to the upstream side of each quad (drift, BPM, QLO, Q),
+!   and the quad-to-corrector gap widened by 50 mm (QLO, SBM, CLOB, COR), as in the arc cell.
+!   mqa, mqa1, mqa2, mqa3, mqa4 are 0.07 m shorter. Quad positions, circumference and optics unchanged.
+! 2026-11-18: drifts trimmed so the injection/extraction kickers and septa keep their pre-move positions
+!   (MAR_OFF stays at the corrector exit, +50 mm); extraction kickers and septum removed from the
+!   injection straight (replaced by MQA2S, MQA1, MQA of identical length).
+! RCSV6S1 (2026-11-06): RCSV6S0 with all straight-section quads 0.71 m and large-bore (50 mm,
+!   r0_mag 45 mm): MQF11_LB, MQD11, MQF21, MQD21, QDS_LB, QFS_LB. Built from RCSV6S0_mqf21lb
+!   (2026-11-05: MQF21 0.47 -> 0.71 m large-bore, straights rematched); 2026-11-06: MQD11 and
+!   MQD21 made large-bore (aperture only, optics unchanged).
+! 2026-11-05 RCSV6S0_mqf21lb: MQF21 -> large-bore (50 mm), L 0.47->0.71 m. Extra 0.24 m taken from the drift adjacent to each MQF21 (es_pip01_c 1.8->1.56; new MQA2S = mqa2-0.24 replaces MQA2 on the first leg; mqa2 and es_pip01_a unchanged). Straight length, circumference and all other element positions unchanged (survey-verified). 6 straight families rematched (MUX=1.5648255, MUY=1.0/straight, arc-cell periodic beta at MEND); sextupoles refit to DQ1=DQ2=1. Q1=43.129651 Q2=47.210009.
+beam_def: Beam, Particle = Electron, Energy = 0.75, Npart = 0;
+option, -info, -echo;
+ang = -2*PI/320;
+
+! ============================================================
+! ARC elements (UNCHANGED from RCSV5S1 / RF10M_V1 / RF10M_V2A)
+! ============================================================
+B0: rbend, l = 1.816, angle=ang;
+QD: quadrupole, l = 0.71, k1 := kqdarc;
+QF: quadrupole, l = 0.71, k1 := kqfarc;
+SD: sextupole, l = 0.2, k2 := ksdarc;
+SF: sextupole, l = 0.2, k2 := ksfarc;
+SDS: DRIFT, l=0.2;
+SFS: DRIFT, l=0.2;
+COR: kicker, l=0.3078;
+
+DLO: DRIFT, l=0.09595;
+B: line=(DLO,B0,DLO);
+
+QLO:  DRIFT, l=0.055;
+BPM:  MONITOR, l=0.02;
+SBM:  DRIFT, l=0.02;
+CLO:  DRIFT, l=0.0126;
+CLOB:  DRIFT, l=0.0126+0.05;
+SLO:  DRIFT, l=0.05;
+DBEL: DRIFT, l=0.291064+0.0006/2;
+VACT: DRIFT, l=0.28411-0.025;
+DSQ:  DRIFT, l=0.059654-0.025-0.02;
+
+ArcMain: line=(QF, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SD,SLO,DSQ,BPM,QLO,
+               QD, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SF,SLO,DSQ,BPM,QLO);
+
+BEArcMain: line=(QF, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SDS,SLO,DSQ,BPM,QLO,
+                 QD, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SFS,SLO,DSQ,BPM,QLO);
+
+ARC: line=(BEArcMain,78*ArcMain,BEArcMain);
+
+! ============================================================
+! Straight section elements -- SHARED between both straights (same
+! symmetric-straights convention as the prior design: only RFC vs
+! RFC_D differs between injection and RF straight).
+! ============================================================
+MQF11: quadrupole, l = 0.47, k1 := kmqf11;
+MQF21: quadrupole, l := lbl, k1 := kmqf21;   ! large-bore (50 mm), 0.47->0.71 m (2026-11-05)
+MQD11: quadrupole, l := lbl, k1 := kmqd11;   ! large-bore 50 mm (2026-11-06: all straight quads large-bore)
+MQD21: quadrupole, l := lbl, k1 := kmqd21;   ! large-bore 50 mm (2026-11-06: all straight quads large-bore)
+! Large-bore quads (0.47/0.71 m -> 1.17 m), one per cavity slot --
+! CONSOLIDATED to 2 families (kqfs_lb for both F-type, kqds_lb for both
+! D-type), per user's explicit family-minimization request.
+MQF11_LB: quadrupole, l := lbl, k1 := kmqf11_lb;
+QDS_LB:  quadrupole, l := lbl, k1 := kqds_lb;
+QFS_LB:   quadrupole, l := lbl, k1 := kqfs_lb;
+
+
+! NEW mid-insert quad (split-chain topology): sits between slot 2 and
+! slot 3, breaking the old unbroken 4-slot run into two 2-slot runs.
+! D-type (continues the F,D,F,D alternation: slot2=D, QM=D, slot3=F).
+! Same 0.71 m length convention as the other D-type matching quads.
+QM: quadrupole, l = 0.71, k1 := kqm;
+
+! Matching section drifts (unchanged from RCSV5S1 / RF10M_V1)
+mqa:  drift, l = 6.86920058362181329E+000 - 0.07;   ! straight BPM move: -0.07 m (2026-11-18)
+mqa1: drift, l = 1.95347170119514524+1.019666667+0.744583 - 0.07;   ! straight BPM move: -0.07 m (2026-11-18)
+mqa2: drift, l = 4.59154633687524161+1.019666667+0.744583 - 0.07;   ! straight BPM move: -0.07 m (2026-11-18)
+mqa3: drift, l = 2.52291632698884705+1.019666667+0.744583 - 0.07;   ! straight BPM move: -0.07 m (2026-11-18)
+mqa2s: drift, l := mqa2->l - 0.24;   ! MQA2 adjacent to MQF21 on first leg, -0.24 m (2026-11-05)
+mqa4: drift, l := 0.453+0.4206255 - 0.07 + mqa4pad;   ! straight BPM move: -0.07 m (2026-11-18)   // v2h fix: trimmed from +0.46 to +0.4206255 (-0.0393745/use x4 uses/straight = -0.157498m/straight, closes the 0.314996m ring-wide SURVEY excess found in the original file) 
+
+! NEW split-chain gaps/taper -- placeholder starting lengths (structure
+! is fixed once chosen; only k1 values are matched, not these lengths).
+! Total (MID_GAP1+MID_GAP2+TAPER_END) = 9.4675 m, chosen so the overall
+! straight length is UNCHANGED at 94.9108 m -- see header arithmetic.
+MID_GAP1: drift, l = 2.5;
+MID_GAP2: drift, l = 2.5;
+TAPER_END: drift, l = 4.4675;
+
+! V2A cavity approach drifts -- 2-cavity slot geometry (unchanged,
+! slot-internal hardware geometry is fixed/non-negotiable per plan)
+STRRF2: drift, l = 3.7735;
+RFC_D:  drift, l = 1;
+
+! Shrunk entrance-side approach drift: unchanged from prior design.
+STRRF2_SHORT: drift, l = 3.0735;
+
+! SRF cavity -- 2 per active slot, 1.12 MV each (placeholder, unchanged
+! from prior design); h=2971 for C=1507.014835 m, f_RF=591.024 MHz
+! master freq.
+RFC: rfcavity, l = 1, volt = 1.12, lag = 0.5, harmon := hrf;
+
+! ============================================================
+! Markers
+! ============================================================
+MEND:  marker;
+MBEG:  marker;
+
+MEND0:  marker;
+MBEG0:  marker;
+
+! ============================================================
+! Injection straight kicker / pipe geometry (unchanged)
+! ============================================================
+mqa_00: drift, l=0.4 - 0.05 + 0.2;   ! kicker/septum position held (2026-11-18)
+mqa_us: drift, l=0.8;   ! injection septum 1.0 -> 0.8 m, downstream end held (Kirsten, 2026-11-24)
+mqa_ds: drift, l := mqa->l - 1.0 - 0.4 + 0.05;   ! kicker/septum position held (2026-11-18)
+
+mqa1_il_a: drift, l := mqa1->l/2 - 0.125 - 0.015;   ! kicker/septum position held (2026-11-18)
+mqa1_il_b: drift, l := mqa1->l/2 - 0.125 + 0.015;   ! kicker/septum position held (2026-11-18)
+
+mar_sep:    marker;
+mar_off:    marker;
+
+is_hki01:   kicker, l=0.25;   ! injection kicker 0.8 -> 0.25 m, centre held (2026-11-24)
+is_mar_hki: marker;
+
+es_hki00: kicker, l=0.6;   ! extraction kickers: 4 x 0.6 m (2026-11-24)
+es_hki01: es_hki00;
+es_hki02: es_hki00;
+es_hki03: es_hki00;
+es_hki04: es_hki00;
+
+mqa1_il: line=(mqa1_il_a, is_hki01, is_mar_hki, mqa1_il_b);
+
+! Extraction kickers re-positioned (2026-11-24): four 0.6 m kickers between MQD11 and MQF21,
+! 0.3 m gaps starting at MQD11's corrector. Total es_pip01 = mqa2 - 0.24 (= MQA2S), as before.
+es_pip01_a: drift, l = 0.3;
+es_pip01_b: drift, l = 0.3;
+es_pip01_c: drift, l = 0.3;
+es_pip01_d: drift, l = 0.3;
+es_pip01_e: drift, l := mqa2->l - 3.6 - 0.24;
+es_pip01:   line=(es_pip01_a, es_hki01, es_pip01_b, es_hki02, es_pip01_c, es_hki03, es_pip01_d, es_hki04, es_pip01_e);
+
+es_pip02: drift, l := mqa1->l;   ! no kicker between MQF21 and MQD21
+
+es_pip03: drift, l = mqa->l - 5.1 + 0.02;   ! kicker/septum position held (2026-11-18)
+es_pip04: drift, l = 3.9;
+es_pip05: drift, l = 1.2 - 0.02;   ! kicker/septum position held (2026-11-18)
+//extra_drift: drift, l= (MID_GAP1->l+QLO-l+0.71+QLO->l+BPM->l+CLO->l+COR->l+CLO->l+MID_GAP2->l)/6;
+extra_drift: drift, l = 1.019666667;
+
+//value, (MID_GAP1->l+QLO-l+0.71+QLO->l+BPM->l+CLO->l+COR->l+CLO->l+MID_GAP2->l)/6;
+//stop;
+
+! ============================================================
+! INJECTION straight -- split-chain topology, RFC_D dummy cavities.
+! Entrance (MBEG through MQA3+QLO) and frozen return-leg (MQF11 through
+! MEND) are BYTE-IDENTICAL to the prior symmetric design. Only the
+! middle (4 slots + new QM insert) is restructured.
+! ============================================================
+
+
+Insertion_INJ: LINE = (
+    MBEG0, QF, QLO, SBM, CLOB, COR, CLO,
+    MQA_00, MAR_SEP, MQA_US, MAR_SEP, MQA_DS, BPM, QLO,
+    MQD21, QLO, SBM, CLOB, COR, CLO,
+    MQA1_IL, BPM, QLO,
+    MQF21, QLO, SBM, CLOB, COR, CLO,
+    MQA2S, BPM, QLO,
+    MQD11, QLO, SBM, CLOB, COR, CLO,
+    MQA3, BPM, QLO,
+    MQF11_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC_D, RFC_D, STRRF2, MQA4, BPM, QLO,
+    QDS_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC_D, RFC_D, STRRF2, MQA4, BPM, QLO,
+    QFS_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC_D, RFC_D, STRRF2, MQA4, BPM, QLO,
+    QDS_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC_D, RFC_D, STRRF2, MQA4, BPM, QLO,
+    MQF11_LB, QLO, SBM, CLOB, COR, CLO,
+    MQA3, BPM, QLO,
+    MQD11, QLO, SBM, CLOB, COR, CLO,
+    MQA2S, BPM, QLO,
+    MQF21, QLO, SBM, CLOB, COR, CLO,
+    MQA1, BPM, QLO,
+    MQD21, QLO, SBM, CLOB, COR, CLO,
+    MQA, BPM, QLO,
+    MEND0 );
+
+! ============================================================
+! RF straight (InsertionRF) -- same split-chain topology, real RFC
+! cavities. SAME elements/variables as the injection straight above.
+! ============================================================
+Insertion_EXT: LINE = (
+    MBEG, QF, QLO, SBM, CLOB, COR, CLO,
+    MQA, BPM, QLO,
+    MQD21, QLO, SBM, CLOB, COR, CLO,
+    MQA1, BPM, QLO,
+    MQF21, QLO, SBM, CLOB, COR, CLO,
+    MQA2S, BPM, QLO,
+    MQD11, QLO, SBM, CLOB, COR, CLO,
+    MQA3, BPM, QLO,
+    MQF11_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC, RFC, STRRF2, MQA4, BPM, QLO,
+    QDS_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC, RFC, STRRF2, MQA4, BPM, QLO,
+    QFS_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC, RFC, STRRF2, MQA4, BPM, QLO,
+    QDS_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC, RFC, STRRF2, MQA4, BPM, QLO,
+    MQF11_LB, QLO, SBM, CLOB, COR, CLO,
+    MQA3, BPM, QLO,
+    MQD11, QLO, SBM, CLOB, COR, CLO,
+    es_pip01, BPM, QLO,
+    MQF21, QLO, SBM, CLOB, COR, CLO,
+    es_pip02, BPM, QLO,
+    MQD21, QLO, SBM, CLOB, COR, CLO,
+    mar_off, es_pip03, mar_sep, es_pip04, mar_sep, es_pip05, BPM, QLO,
+    MEND );
+
+RING: line=(Insertion_INJ, ARC, Insertion_EXT, ARC);
+
+
+! ============================================================
+! ============================================================
+! CONVERGED (2026-09-09): Qx/arc held at the current 40, Qy/arc
+! retuned 52->45 (per-cell Qy 0.32631->0.28256, fractional part held
+! at the current .210001). Straight rematched to the SAME high-branch
+! MUX=1.5648255 target against the new arc boundary. Chromaticity,
+! DX/DPX gate ALL PASS (~1e-15 precision). Q1=43.129651 Q2=47.210001
+! betxmax=71.123 betymax=46.752 -- a real beta improvement over the
+! unchanged-arc v2h (74.70/66.79), with DXmax=0.4311m -- actually
+! BELOW the 0.4438m baseline (not just modestly above it, as every
+! Qx-scan point tested).
+! ============================================================
+
+! Arc quads -- RETUNED (Qy/arc: 52->45, Qx/arc UNCHANGED at 40).
+kqfarc =  0.5224902877;
+kqdarc = -0.5581144777;
+
+! Straight-section quads -- REMATCHED 2026-11-05 for 0.71 m MQF21 (same targets).
+kmqd11 = -0.1343436403;
+kmqf21 = 0.2443518343;
+kmqd21 = -0.2496153154;
+kqfs_lb = 0.1975609424;
+kmqf11_lb = 0.1364099250;
+kqds_lb = -0.1460002144;
+
+! Arc sextupoles -- refit 2026-11-05 for DQ1=DQ2=1.0.
+ksfarc = -12.8411246142;
+ksdarc = 23.6287145032;
+
+! ============================================================
+! Final output
+! ============================================================
+USE, SEQUENCE=RING;
+twiss, chrom, sequence=RING, table=my_model, file="RCSV6S1.twiss";
+survey, sequence=RING, file="RCSV6S1_survey.dat";
+save,   sequence=RING, file="RCSV6S1.seq";
+stop;

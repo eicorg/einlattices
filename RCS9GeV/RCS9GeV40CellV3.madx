@@ -1,0 +1,238 @@
+! einlattices RCS9GeV40CellV3 (published 2026-12-17) = BEAMBOT working lattice RCS9GeV40CellV3_LB81_slotcell (LatticeDevelopment/RCS9GeV40CellV3_LB81_slotcell_2026_12_12, commit 3bf8f43). Internal names in the history below are BEAMBOT working names; the internal Nov-2026 "RCS9GeV40CellV3" (0.71 m large-bore quads, h = 2971) was never published.
+! 2026-12-12 RCS9GeV40CellV3_LB81_slotcell: the 9 GeV layout chosen 2026-12-11 (EICViBE rcs9_extfix study): RCS9GeV40CellV3_LB81
+!   without the 9 GeV-only DBEL increment, i.e. the released 9 GeV arc cell, so the straights and regular girders keep their
+!   18 GeV (RCSV6S1_LB81) slots. Not ESR-commensurate (temporary ring): C = 1509.153069 m, h = 2976, f_RF = 591.1808 MHz.
+!   Full release-style rematch in MAD-X (6 straight + 4 arc-end families): Q = 26.200231/27.437530, straight mux/muy = 1.1/2.0,
+!   eta = 0 in the straights, arc twiss = released, beta <= 56.6/38.8 m; SF/SD refit (MAD-X DQ as released, Bmad about 1/1).
+!   Bend angle 2*pi/320 exact. Peak large-bore pole tip at 9 GeV, r = 53 mm: 0.554 T.
+lbl = 0.81;
+mqa4pad = 0.0023905726;
+arcpad = 0.0;
+hrf = 2976;   ! f_RF 591.1808 MHz (not ESR-matched)
+! 2026-11-29 Kickers_2026_11_29: Kirsten's kicker/septum update (2026-11-24) applied to the 2026-11-18 StraightBPM lattice.
+!   Extraction: 3 x 0.8 m kickers -> 4 x 0.6 m, all between MQD11 and MQF21. Injection kicker IS_HKI01 0.8 -> 0.25 m (centre held).
+!   Injection septum MQA_US 1.0 -> 0.8 m (downstream end held). Her es_pip01_e omitted the -0.24 m MQF21 large-bore offset; restored here.
+!   Quad positions, circumference, tunes and optics unchanged.
+! 2026-11-18: straight-section BPMs moved to the upstream side of each quad (drift, BPM, QLO, Q),
+!   and the quad-to-corrector gap widened by 50 mm (QLO, SBM, CLOB, COR), as in the arc cell.
+!   mqa, mqa1, mqa2, mqa3, mqa4 are 0.07 m shorter. Quad positions, circumference and optics unchanged.
+! 2026-11-18: drifts trimmed so the injection/extraction kickers and septa keep their pre-move positions
+!   (MAR_OFF stays at the corrector exit, +50 mm); extraction kickers and septum removed from the
+!   injection straight (replaced by MQA2S, MQA1, MQA of identical length).
+! RCS9GeV40CellV3 -- 9 GeV, 40-cell EIC Rapid Cycling Synchrotron (2026-11-18, Qx 26.2 release).
+! Arcs: Will Bergan's all-long-quad 40-cell lattice with the einlattices RCS9GeV40CellV2 arc cell
+!   (V3arc_chromfix); arc FODO strengths unchanged.
+! Straights: the 18 GeV RCSV6S1 straight sections (all quads 0.71 m and large-bore 50 mm:
+!   MQF11_LB, MQD11, MQF21, MQD21, QDS_LB, QFS_LB), so the straights need not be rebuilt for the 18 GeV upgrade.
+!   Entry quad of each straight is the 9 GeV arc-end QFE2.
+! Match: 6 straight families + 4 arc-end families (kqfe2, kqde0, kqfe0, kqde1), closed ring:
+!   straight mux/muy = 1.10000/2.00000 (integer muy for spin transparency), eta = 0 in straights,
+!   Q = 26.200231/27.437530, DQ = 1/1 (ksfarc/ksdarc), betamax 56.6/38.8 m.
+!   Qx 26.2: Qx+2Qy sits 0.075 above the odd line 81, which the twofold-symmetric ring does not
+!   drive (Qx 27.2 sat next to the even, driven line 82), and Q'' is -16.8/+28.7. This replaces the
+!   unreleased Qx 27.2 V3 of 2026-11-06; only the 12 strengths above (straight, arc-end, SF/SD) differ.
+! RF: only the first 2 cavities of the extraction straight are installed (1.12 MV each,
+!   h = 2971, 591.0567 MHz); the other six 18 GeV cavity positions are RFC_FUT
+!   drifts -- reserved slots for the future 18 GeV cavities.
+! Apertures: elliptical 16 mm everywhere (incl. QLO, as in RCSV6S0) except the straight-section
+!   quads MQF11_LB, MQD11, MQF21, MQD21, QDS_LB, QFS_LB: all large-bore 50 mm (r0_mag 45 mm).
+
+beam_def: Beam, Particle = Electron, Energy = 0.75, Npart = 0;
+option, -info, -echo;
+
+! ---------------- strengths ----------------
+kqfarc = 0.286202453488016;
+kqdarc = -0.286371037690409;
+kqfe2 = 0.299496509310;
+kqde0 = -0.243829166813;
+kqfe0 = 0.257557137884;
+kqde1 = -0.261004511849;
+kmqd21 = -0.342611811815;
+kmqf21 = 0.258853472871;
+kmqd11 = -0.348108227850;
+kmqf11_lb = 0.206942679482;
+kqds_lb = -0.185661314085;
+kqfs_lb = 0.121280023006;
+ksfarc = -1.965210129366;
+ksdarc = 4.300421512048;
+
+!/ ARC Elements
+b0: rbend, l = 1.816, angle = -(2*pi/320)*80./40. ;
+b0_weak: rbend, l = 1.816, angle = -(2*pi/320)*3./2.;
+b0_orig: rbend, l = 1.816, angle = -(2*pi/320);
+
+qd: quadrupole, l = 0.71, k1 := kqdarc;
+qf: quadrupole, l = 0.71, k1 := kqfarc;
+sd: sextupole, l = 0.2, k2 := ksdarc;
+sf: sextupole, l = 0.2, k2 := ksfarc;
+
+sds: drift, l = 0.2;
+sfs: drift, l = 0.2;
+cor: kicker, l = 0.3078, hkick = 0, vkick = 0;
+
+dlo: drift, l = 0.09595;
+B: line=(DLO,B0,DLO);
+B_weak: line=(DLO,B0_weak,DLO);
+
+d_init_1: drift, l = 0.38743069;
+d_init_2: drift, l = 2.2040780;
+qlo: drift, l = 0.055;
+bpm: monitor, l = 0.02;
+SBM:  DRIFT, l=0.02;
+clo: drift, l = 0.0126;
+CLOB:  DRIFT, l=0.0126+0.05;
+slo: drift, l = 0.05;
+dbel: drift, l := 0.291064+0.0006/2+8.232289386/2*40./40.-0.0006883 + arcpad;
+vact: drift, l = 0.28411-0.025;
+dsq: drift, l = 0.059654-0.025-0.02;
+
+! Dispersion Suppression Quads
+QFE2: quadrupole, l = 0.71, k1 := kqfe2;
+QDE0: quadrupole, l = 0.71, k1 := kqde0;
+QFE0: quadrupole, l = 0.71, k1 := kqfe0;
+QDE1: quadrupole, l = 0.71, k1 := kqde1;
+
+ME1: marker;
+
+ArcInit: line=(QFE2, QLO, SBM, CLOB, COR, CLO, d_init_1, b0_orig, d_init_2, B_weak,VACT,SLO,SD,SLO,DSQ,BPM,QLO,
+	       QDE0, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SF,SLO,DSQ,BPM,QLO);
+	       
+ArcCellR2: line=(QFE2, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SD,SLO,DSQ,BPM,QLO,
+                 QDE1, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SF,SLO,DSQ,BPM,QLO);
+		 
+ArcCellR1: line=(QFE0, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SD,SLO,DSQ,BPM,QLO,
+	         QDE1, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SF,SLO,DSQ,BPM,QLO);
+		 
+ArcCellR0: line=(QFE0, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SD,SLO,DSQ,BPM,QLO,
+                 QDE0, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SF,SLO,DSQ,BPM,QLO);
+
+ArcTail0: line=(QF, QLO,  SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SD,SLO,DSQ,BPM,QLO,
+	        QDE0, QLO,SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SF,SLO,DSQ,BPM,ME1,QLO);
+		
+ArcCell0: line=(QFE0, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SD,SLO,DSQ,BPM,QLO,
+                QDE1, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SF,SLO,DSQ,BPM,QLO);
+		
+ArcCell1: line=(QFE0, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SD,SLO,DSQ,BPM,QLO,
+	  	QDE1, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SF,SLO,DSQ,BPM,QLO);
+
+ArcFinal: line=(QFE2, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SD,SLO,DSQ,BPM,QLO,
+                QDE0, QLO, SBM, CLOB, COR, CLO, DBEL,B_weak,VACT,SLO,SF,SLO,DSQ,BPM,QLO);
+
+ArcMain: line=(QF, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SD,SLO,DSQ,BPM,QLO,
+               QD, QLO, SBM, CLOB, COR, CLO, DBEL,B,VACT,SLO,SF,SLO,DSQ,BPM,QLO);
+
+//ARC: line=(ArcInit,38*ArcMain,ArcFinal);
+
+MARC: marker;
+ARC: line=(ArcInit,ArcCellR2,ArcCellR1,ArcCellR0,MARC,32*ArcMain,ArcTail0,ArcCell0,ArcCell1,ArcFinal);
+
+//ARC: line=(ArcInit,ArcCellR2,36*ArcMain,ArcCell1,ArcFinal);
+
+!/ Straight Section Elements (RCSV6S0_mqf21lb, all quads 0.71 m)
+MQF21:    quadrupole, l := lbl, k1 := kmqf21;      ! large-bore 50 mm
+MQD11: quadrupole, l := lbl, k1 := kmqd11;   ! large-bore 50 mm (2026-11-06: all straight quads large-bore)
+MQD21: quadrupole, l := lbl, k1 := kmqd21;   ! large-bore 50 mm (2026-11-06: all straight quads large-bore)
+MQF11_LB: quadrupole, l := lbl, k1 := kmqf11_lb;   ! large-bore 50 mm
+QDS_LB:   quadrupole, l := lbl, k1 := kqds_lb;     ! large-bore 50 mm
+QFS_LB:   quadrupole, l := lbl, k1 := kqfs_lb;     ! large-bore 50 mm
+
+mqa:  drift, l = 6.86920058362181329E+000 - 0.07;   ! straight BPM move: -0.07 m (2026-11-18)
+mqa1: drift, l = 1.95347170119514524+1.019666667+0.744583 - 0.07;   ! straight BPM move: -0.07 m (2026-11-18)
+mqa2: drift, l = 4.59154633687524161+1.019666667+0.744583 - 0.07;   ! straight BPM move: -0.07 m (2026-11-18)
+mqa3: drift, l = 2.52291632698884705+1.019666667+0.744583 - 0.07;   ! straight BPM move: -0.07 m (2026-11-18)
+mqa2s: drift, l := mqa2->l - 0.24;
+mqa4: drift, l := 0.453+0.4206255 - 0.07 + mqa4pad;   ! straight BPM move: -0.07 m (2026-11-18)
+
+STRRF2:       drift, l = 3.7735;
+STRRF2_SHORT: drift, l = 3.0735;
+RFC_D:        drift, l = 1;      ! dummy cavity slot (injection straight)
+RFC_FUT:      drift, l = 1;      ! reserved slot: future 18 GeV upgrade cavity
+RFC: rfcavity, l = 1, volt = 1.12, lag = 0.5, harmon := hrf;
+
+MEND: marker; MBEG: marker; MEND0: marker; MBEG0: marker;
+
+mqa_00: drift, l=0.4 - 0.05 + 0.2;   ! kicker/septum position held (2026-11-18)
+mqa_us: drift, l=0.8;   ! injection septum 1.0 -> 0.8 m, downstream end held (Kirsten, 2026-11-24)
+mqa_ds: drift, l := mqa->l - 1.0 - 0.4 + 0.05;   ! kicker/septum position held (2026-11-18)
+mqa1_il_a: drift, l := mqa1->l/2 - 0.125 - 0.015;   ! kicker/septum position held (2026-11-18)
+mqa1_il_b: drift, l := mqa1->l/2 - 0.125 + 0.015;   ! kicker/septum position held (2026-11-18)
+mar_sep: marker;
+mar_off: marker;
+is_hki01:   kicker, l=0.25;   ! injection kicker 0.8 -> 0.25 m, centre held (2026-11-24)
+is_mar_hki: marker;
+es_hki00: kicker, l=0.6;   ! extraction kickers: 4 x 0.6 m (2026-11-24)
+es_hki01: es_hki00;
+es_hki02: es_hki00;
+es_hki03: es_hki00;
+es_hki04: es_hki00;
+mqa1_il: line=(mqa1_il_a, is_hki01, is_mar_hki, mqa1_il_b);
+! Extraction kickers re-positioned (2026-11-24): four 0.6 m kickers between MQD11 and MQF21,
+! 0.3 m gaps starting at MQD11's corrector. Total es_pip01 = mqa2 - 0.24 (= MQA2S), as before.
+es_pip01_a: drift, l = 0.3;
+es_pip01_b: drift, l = 0.3;
+es_pip01_c: drift, l = 0.3;
+es_pip01_d: drift, l = 0.3;
+es_pip01_e: drift, l := mqa2->l - 3.6 - 0.24;
+es_pip01:   line=(es_pip01_a, es_hki01, es_pip01_b, es_hki02, es_pip01_c, es_hki03, es_pip01_d, es_hki04, es_pip01_e);
+
+es_pip02: drift, l := mqa1->l;   ! no kicker between MQF21 and MQD21
+es_pip03: drift, l = mqa->l - 5.1 + 0.02;   ! kicker/septum position held (2026-11-18)
+es_pip04: drift, l = 3.9;
+es_pip05: drift, l = 1.2 - 0.02;   ! kicker/septum position held (2026-11-18)
+
+Insertion_INJ: LINE = (
+    MBEG0, QFE2, QLO, SBM, CLOB, COR, CLO,
+    MQA_00, MAR_SEP, MQA_US, MAR_SEP, MQA_DS, BPM, QLO,
+    MQD21, QLO, SBM, CLOB, COR, CLO,
+    MQA1_IL, BPM, QLO,
+    MQF21, QLO, SBM, CLOB, COR, CLO,
+    MQA2S, BPM, QLO,
+    MQD11, QLO, SBM, CLOB, COR, CLO,
+    MQA3, BPM, QLO,
+    MQF11_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC_D, RFC_D, STRRF2, MQA4, BPM, QLO,
+    QDS_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC_D, RFC_D, STRRF2, MQA4, BPM, QLO,
+    QFS_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC_D, RFC_D, STRRF2, MQA4, BPM, QLO,
+    QDS_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC_D, RFC_D, STRRF2, MQA4, BPM, QLO,
+    MQF11_LB, QLO, SBM, CLOB, COR, CLO,
+    MQA3, BPM, QLO,
+    MQD11, QLO, SBM, CLOB, COR, CLO,
+    MQA2S, BPM, QLO,
+    MQF21, QLO, SBM, CLOB, COR, CLO,
+    MQA1, BPM, QLO,
+    MQD21, QLO, SBM, CLOB, COR, CLO,
+    MQA, BPM, QLO,
+    MEND0 );
+
+! RF / extraction straight: 2 real RFC (first slot), other slots RFC_FUT (reserved).
+Insertion_EXT: LINE = (
+    MBEG, QFE2, QLO, SBM, CLOB, COR, CLO,
+    MQA, BPM, QLO,
+    MQD21, QLO, SBM, CLOB, COR, CLO,
+    MQA1, BPM, QLO,
+    MQF21, QLO, SBM, CLOB, COR, CLO,
+    MQA2S, BPM, QLO,
+    MQD11, QLO, SBM, CLOB, COR, CLO,
+    MQA3, BPM, QLO,
+    MQF11_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC, RFC, STRRF2, MQA4, BPM, QLO,
+    QDS_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC_FUT, RFC_FUT, STRRF2, MQA4, BPM, QLO,
+    QFS_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC_FUT, RFC_FUT, STRRF2, MQA4, BPM, QLO,
+    QDS_LB, QLO, SBM, CLOB, COR, CLO, STRRF2_SHORT, RFC_FUT, RFC_FUT, STRRF2, MQA4, BPM, QLO,
+    MQF11_LB, QLO, SBM, CLOB, COR, CLO,
+    MQA3, BPM, QLO,
+    MQD11, QLO, SBM, CLOB, COR, CLO,
+    es_pip01, BPM, QLO,
+    MQF21, QLO, SBM, CLOB, COR, CLO,
+    es_pip02, BPM, QLO,
+    MQD21, QLO, SBM, CLOB, COR, CLO,
+    mar_off, es_pip03, mar_sep, es_pip04, mar_sep, es_pip05, BPM, QLO,
+    MEND );
+
+RING: line=(Insertion_INJ, ARC, Insertion_EXT, ARC);
+
+USE, SEQUENCE=RING;
+twiss, chrom, sequence=RING, file="RCS9GeV40CellV3.twiss";
+value, table(summ,length), table(summ,q1), table(summ,q2), table(summ,dq1), table(summ,dq2);
+value, table(summ,betxmax), table(summ,betymax), table(summ,dxmax);
+survey, sequence=RING, file="RCS9GeV40CellV3_survey.dat";
+save, sequence=RING, file="RCS9GeV40CellV3.seq";
+stop;
