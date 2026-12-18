@@ -13,7 +13,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 REPO = "eicorg/einlattices"
 WORK_FOLDERS = ("Preinjector", "LTR", "BAR")
-WORK_FILES = ("publish_preinj.py", "PUBLISH_PREINJ.md", ".gitignore")
+WORK_FILES = ("publish_preinj.py", "PUBLISH_PREINJ.md", "README.md", ".gitignore")
 
 
 def call(*args, check=True):

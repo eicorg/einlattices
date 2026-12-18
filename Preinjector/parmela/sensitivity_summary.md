@@ -1,4 +1,4 @@
-# PARMELA sensitivity summary
+ # PARMELA sensitivity summary
 
 Energy source: `<kE>(MeV)` is the final beam-average energy from each case's OUTPAR.TXT. The timestep table's reference-particle energy is not used for energy slopes or rankings. Other beam parameters use the final numeric timestep-table row.
 
