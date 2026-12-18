@@ -29,5 +29,10 @@ Dx max = 0.9033 m (same as MAD-X); chromaticity 0.993 / 1.074 (code-dependent, s
 
 Verification (BEAMBOT): dynamic aperture with errors (seeds 200-202), worst case 4.76 sigma
 (4.13 sigma for the previous 0.71 m large-bore version).
-Not yet done: ramp tracking and spin check for this exact lattice. Both were done on a version with the same
-straights and +0.5 mm longer arc cells, which matched the 0.71 m version.
+Ramp tracking (BEAMBOT, 2026-12-17): Will Bergan's 9 GeV ramp (21,450 turns) with his power-supply errors,
+ideal + 10 corrected error seeds, 100 particles each: 0 of 1100 lost, as for the version with the same straights
+and +0.5 mm longer arc cells; final emittances the same as that version within sampling noise.
+Spin check (BEAMBOT, 2026-12-17): intrinsic resonance strengths (DEPOL) equal to the previous 0.71 m
+large-bore version within 0.08% below Ggamma 20.42 (largest 2.83e-4, nu - 8). Imperfection resonances after
+orbit correction: FS 0.9752-0.9919 and P91 >= 0.992 on every seed, the same seed by seed as the +0.5 mm arc-cell
+version.
