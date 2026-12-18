@@ -1,0 +1,67 @@
+no_digested
+
+parameter[geometry] = Open            
+
+parameter[p0c]                      =  9e9
+parameter[particle]                 = Electron
+parameter[no_end_marker]          =  T
+beginning[x_position]     =  4.19091360993866999E+002
+beginning[z_position]     =  1.02810458120255035E+002
+beginning[theta_position] =  3.11213957500000049E+000
+beginning[s]        =  7.46403422085324451E+002
+beginning[ref_time] =  2.48973439929081650E-006
+
+beginning[beta_a]       =  3.34692323291637139E+000
+beginning[alpha_a]      = -6.70351069313257275E-001
+beginning[eta_x]        = -1.59369249575152971E-001
+beginning[etap_x]       =  2.94545319066159342E-002
+beginning[beta_b]       =  2.63952493902475922E+001
+beginning[alpha_b]      =  2.80756724715667572E+000
+beginning[dbeta_dpz_a]  = -8.17634461316885108E+000
+beginning[dbeta_dpz_b]  =  6.95665859675642650E+001
+beginning[dalpha_dpz_a] = -1.27411090326978726E+001
+beginning[dalpha_dpz_b] =  1.99926703979169673E+000
+beginning[deta_dpz_x]   =  2.94351438934858933E+000
+beginning[detap_dpz_x]  =  1.69691199730565012E+000
+particle_start[t]  =  2.48973439929083472E-006
+
+
+!-------------------------------------------------------
+! Files
+!-------------------------------------------------------
+
+call, file = RCS40_261202_es.bmad
+call, file = rte_261210.bmad
+
+
+!-------------------------------------------------------
+! Extraction things (turn on kickers)
+!-------------------------------------------------------
+
+O_K_RCSEXT[kick] = -8.7106472663982021E-04
+
+
+!-------------------------------------------------------
+! Set front quads in RTE to match into FODO
+!-------------------------------------------------------
+
+ rte_QUA01[K1] =  1.23961833048968115E-001   ! Not used in optimizing
+ rte_QUA02[K1] = -2.93572000302968171E-002   ! Not used in optimizing
+ rte_QUA03[K1] =  3.74042301782615716E-001   ! Not used in optimizing
+ rte_QUA04[K1] = -6.89550464705449784E-001   ! Not used in optimizing
+ rte_QUA05[K1] =  4.90919014871157522E-001   ! Not used in optimizing
+ rte_QUA06[K1] =  1.10347285805456025E-001
+ rte_QUA07[K1] =  3.89744191048940369E-001
+ rte_QUA08[K1] = -4.69989821615713510E-001
+ rte_QUA09[K1] = -1.85721725918203434E-001
+ rte_QUA10[K1] = -2.14925007877749194E-002
+ rte_QUA11[K1] =  2.94629130122306571E-001
+
+
+!-------------------------------------------------------
+! Use
+!-------------------------------------------------------
+
+use, RTE_COMPLETE
+
+

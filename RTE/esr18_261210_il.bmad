@@ -1,0 +1,95 @@
+
+call, file = esr18_261210_is.bmad
+
+!-------------------------------------------------------
+! Markers
+!-------------------------------------------------------
+
+
+
+
+!-------------------------------------------------------
+! Injection
+!-------------------------------------------------------
+
+esr_il_sep01: sbend, l = 3.6, g = -1.2662794E-02
+esr_il_sep02: sbend, l = 3.6, g = -1.6e-2
+
+ esr_il_SEP01[G] = -1.52993730295533110E-002   ! Not used in optimizing
+ esr_il_SEP02[G] = -1.59852230560502372E-002   ! Not used in optimizing
+ 
+esr_il_sep01[e1] = 0.5*esr_il_sep01[g]*esr_il_sep01[l]
+esr_il_sep01[e2] = 0.5*esr_il_sep01[g]*esr_il_sep01[l]
+esr_il_sep02[e1] = 0.5*esr_il_sep02[g]*esr_il_sep02[l]
+esr_il_sep02[e2] = 0.5*esr_il_sep02[g]*esr_il_sep02[l]
+
+ esr_pat_INJ[X_OFFSET] = -3.66000000000000006E-002   ! Not used in optimizing
+ esr_pat_INJ[X_PITCH] =  1.56528670316344364E-003   ! Not used in optimizing
+
+ O_K1[KICK] =  1.56815616086244556E-004   ! Not used in optimizing
+
+
+!-------------------------------------------------------
+! drifts
+!-------------------------------------------------------
+
+rte_pip27: drift, l = 0.4
+rte_pip28: drift, l = 0.4
+rte_pip29: drift, l = 0.5
+rte_pip30: drift, l = 2.00000000000000011E-001
+rte_pip31: drift, l = 2.00000000000000000E+000
+rte_pip32: drift, l = 1.29000000000000004E+001+0.6
+rte_pip33: drift, l = 5.2
+
+esr_il_pip01: drift, l = 0.1
+esr_il_pip02: drift, l = 1.30000000000000004E+000
+
+
+!-------------------------------------------------------
+! Quads
+!-------------------------------------------------------
+
+rte_qua00: quad, l = 0.3
+drq1: drift, l = 0.1
+
+rte_bates_qua01: rte_qua00
+rte_bates_qua02: rte_qua00
+rte_bates_qua03: rte_qua00
+
+ rte_bates_qua01[K1] = -1.25862834965820181E-001
+ rte_bates_qua02[K1] = -1.48369657863781257E-001
+ rte_bates_qua03[K1] =  2.30162231632099840E-001
+ 
+rte_bates_qua01_ASSEMBLY: line = ( rte_bates_qua01, DRQ1, rte_bates_qua01, DRQ1, rte_bates_qua01 )
+rte_bates_qua02_ASSEMBLY: line = ( rte_bates_qua02, DRQ1, rte_bates_qua02, DRQ1, rte_bates_qua02 )
+rte_bates_qua03_ASSEMBLY: line = ( rte_bates_qua03, DRQ1, rte_bates_qua03, DRQ1, rte_bates_qua03 )
+
+
+rte_esr_qua00: quad, l = 0.758
+
+rte_esr_qua01: rte_esr_qua00, superimpose, ref = rte_pip33, offset=0.85, ref_origin=beginning, ele_origin=beginning
+rte_esr_qua02: rte_esr_qua00, superimpose, ref = rte_pip33, offset=1.9, ref_origin=beginning, ele_origin=beginning
+rte_esr_qua03: rte_esr_qua00, superimpose, ref = rte_pip33, offset=2.95, ref_origin=beginning, ele_origin=beginning
+rte_esr_qua04: rte_esr_qua00, superimpose, ref = rte_pip33, offset=4.0, ref_origin=beginning, ele_origin=beginning
+
+ rte_esr_QUA01[K1] =  2.00000000000000011E-001
+ rte_esr_QUA02[K1] = -1.83355762680063678E-001
+ rte_esr_QUA03[K1] = -1.03581056441058889E-001
+ rte_esr_QUA04[K1] =  2.00000000000000011E-001
+
+!-------------------------------------------------------
+! Dipoles
+!-------------------------------------------------------
+
+rte_dip02: rbend, l = 3.5, angle=-3.0*pi/180.0
+rte_dip03: rbend, l = 3.5, angle=-3.0*pi/180.0
+
+
+!-------------------------------------------------------
+! Lines
+!-------------------------------------------------------
+
+ESR_RTE: line = ( rte_pip27, rte_dip02, rte_pip28, rte_dip03, rte_pip29, rte_bates_qua01_ASSEMBLY, rte_pip30, rte_bates_qua02_ASSEMBLY, rte_pip31, rte_bates_qua03_ASSEMBLY, rte_pip32, rte_pip33 )
+
+ESR_IL: line = ( ESR_RTE, esr_il_PIP01, esr_il_SEP01, esr_il_PIP02, esr_il_SEP02, esr_pat_INJ, ESR_RING_DS )
+
