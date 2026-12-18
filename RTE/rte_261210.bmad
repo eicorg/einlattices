@@ -1,0 +1,208 @@
+!-------------------------------------------------------
+! Call Files
+!-------------------------------------------------------
+
+call, file = esr18_261210_il.bmad
+
+
+!-------------------------------------------------------
+! Markers
+!-------------------------------------------------------
+
+
+
+
+!-------------------------------------------------------
+! Dipole
+!-------------------------------------------------------
+
+rte_dip01: rbend, l = 3.5, angle=+3.0*pi/180.0
+
+
+!-------------------------------------------------------
+! Quads
+!-------------------------------------------------------
+
+rte_qua01: quad, l = 0.71
+rte_qua02: quad, l = 0.71
+rte_qua03: quad, l = 0.71
+rte_qua04: quad, l = 0.71
+rte_qua05: quad, l = 0.71
+
+rte_qua06: quad, l = 0.71
+rte_qua07: quad, l = 0.71
+rte_qua08: quad, l = 0.71
+
+rte_qua09: quad, l = 0.71
+rte_qua10: quad, l = 0.71
+rte_qua11: quad, l = 0.71
+
+ rte_QUA01[K1] = -3.26766483852927114E-001   ! Not used in optimizing
+ rte_QUA02[K1] =  3.40000000000000024E-001   ! Not used in optimizing
+ rte_QUA03[K1] =  2.36888102974215947E-001   ! Not used in optimizing
+ rte_QUA04[K1] = -2.12068517252971600E-001   ! Not used in optimizing
+ rte_QUA05[K1] = -3.58906703631419466E-002   ! Not used in optimizing
+ rte_QUA06[K1] = -2.90407772877725789E-001   ! Not used in optimizing
+ rte_QUA07[K1] =  3.40000000000000024E-001   ! Not used in optimizing
+ rte_QUA08[K1] =  4.79140040303794867E-002   ! Not used in optimizing
+ rte_QUA09[K1] = -3.01676831434429582E-001   ! Not used in optimizing
+ rte_QUA10[K1] =  6.45256632133975327E-002   ! Not used in optimizing
+ rte_QUA11[K1] =  2.42548332987135989E-001   ! Not used in optimizing
+
+rte_qua12: quad, l = 0.71
+rte_qua13: quad, l = 0.71
+rte_qua14: quad, l = 0.71
+
+rte_qua15: quad, l = 0.71
+rte_qua16: quad, l = 0.71
+rte_qua17: quad, l = 0.71
+
+ rte_QUA12[K1] =  3.40000000000000024E-001
+ rte_QUA13[K1] = -1.72856559070007909E-001
+ rte_QUA14[K1] = -3.23847204831600843E-001
+ rte_QUA15[K1] =  3.40000000000000024E-001
+ rte_QUA16[K1] = -2.70374762328021878E-001
+ rte_QUA17[K1] =  2.23344392778514839E-001
+ 
+
+!-------------------------------------------------------
+! Pipes
+!-------------------------------------------------------
+
+rte_pip03: drift, l = 1
+rte_pip04: drift, l = 1
+rte_pip05: drift, l = 2.56
+rte_pip06: drift, l = 1
+rte_pip07: drift, l = 1
+rte_pip08: drift, l = 2.56
+rte_pip09: drift, l = 1
+rte_pip10: drift, l = 1
+rte_pip11: drift, l = 12.6
+rte_pip12: drift, l = 1
+rte_pip13: drift, l = 1
+rte_pip14: drift, l = 8.4
+
+rte_PIP15: drift, L = 7
+rte_PIP16: drift, L = 7
+rte_PIP17: drift, L = 7
+rte_PIP18: drift, L = 7
+rte_PIP19: drift, L = 7
+
+rte_pip20: drift, l = 8.22966125937512949E+000
+rte_pip21: drift, l = 1
+rte_pip22: drift, l = 1
+rte_pip23: drift, l = 4.45251994533852535E+000
+rte_pip24: drift, l = 1
+rte_pip25: drift, l = 1
+rte_pip26: drift, l = 5.00000000000000000E-001 
+
+
+!-------------------------------------------------------
+! FODO
+!-------------------------------------------------------
+
+QD_BATES: Quadrupole, L =  0.3, K1 = -2.58279867107292449E-001
+DR_QUAD: Drift, L =  1.00000000000000006E-001
+DRQ2: Drift, L =  7
+QF_BATES: Quadrupole, L =  0.3, K1 =  2.58279867107292449E-001
+
+o_fodo: overlay = {
+  qd_bates[k1]: -kk,
+  qf_bates[k1]: kk}, 
+  var = {kk},
+  kk = 0.26
+
+!-------------------------------------------------------
+! Diagnostics
+!-------------------------------------------------------
+
+COR00: kicker, l = 0.308
+BPM00: monitor, l = 0.02
+CUR00: monitor, l = 0.02
+COLL00: monitor, l = 0.308
+FLAG00: monitor, l = 0.02
+
+bpm01: bpm00, superimpose, ref = rte_pip02, offset=0.2, ref_origin=beginning, ele_origin=beginning
+cur01: cur00, superimpose, ref = rte_pip02, offset=0.0, ref_origin=center, ele_origin=center
+cor01: cor00, superimpose, ref = rte_pip02, offset=-0.2, ref_origin=end, ele_origin=end
+
+flag01: flag00, superimpose, ref = rte_pip05, offset=0.2, ref_origin=beginning, ele_origin=beginning
+bpm02: bpm00, superimpose, ref = rte_pip05, offset=0.0, ref_origin=center, ele_origin=center
+cor02: cor00, superimpose, ref = rte_pip05, offset=-0.2, ref_origin=end, ele_origin=end
+
+cor03: cor00, superimpose, ref = rte_pip07, offset=0.0, ref_origin=center, ele_origin=center
+
+coll01y: coll00, superimpose, ref = rte_pip08, offset=0.2, ref_origin=beginning, ele_origin=beginning
+bpm03: bpm00, superimpose, ref = rte_pip08, offset=-0.2, ref_origin=end, ele_origin=end
+
+cor04: cor00, superimpose, ref = rte_pip11, offset=0.2, ref_origin=beginning, ele_origin=beginning
+bpm04: bpm00, superimpose, ref = rte_pip11, offset=0.0, ref_origin=center, ele_origin=center
+flag02: flag00, superimpose, ref = rte_pip11, offset=-0.2, ref_origin=end, ele_origin=end
+
+bpm05: bpm00, superimpose, ref = rte_pip14, offset=-0.2, ref_origin=end, ele_origin=end
+
+cor05: cor00, superimpose, ref = rte_pip15, offset=0.2, ref_origin=beginning, ele_origin=beginning
+coll02y: coll00, superimpose, ref = rte_pip15, offset=-0.7, ref_origin=center, ele_origin=center
+flag03: flag00, superimpose, ref = rte_pip15, offset=-0.2, ref_origin=end, ele_origin=end
+
+bpm06: bpm00, superimpose, ref = rte_pip16, offset=0.2, ref_origin=beginning, ele_origin=beginning
+cor06: cor00, superimpose, ref = rte_pip16, offset=0.6, ref_origin=beginning, ele_origin=beginning
+coll01x: coll00, superimpose, ref = rte_pip16, offset=2.92, ref_origin=center, ele_origin=center
+flag04: flag00, superimpose, ref = rte_pip16, offset=-0.2, ref_origin=end, ele_origin=end
+
+bpm07: bpm00, superimpose, ref = rte_pip17, offset=0.2, ref_origin=beginning, ele_origin=beginning
+cor07: cor00, superimpose, ref = rte_pip17, offset=0.6, ref_origin=beginning, ele_origin=beginning
+flag05: flag00, superimpose, ref = rte_pip17, offset=-0.2, ref_origin=end, ele_origin=end
+
+bpm08: bpm00, superimpose, ref = rte_pip18, offset=0.2, ref_origin=beginning, ele_origin=beginning
+cor08: cor00, superimpose, ref = rte_pip18, offset=0.6, ref_origin=beginning, ele_origin=beginning
+flag06: flag00, superimpose, ref = rte_pip18, offset=-0.2, ref_origin=end, ele_origin=end
+
+bpm09: bpm00, superimpose, ref = rte_pip19, offset=0.2, ref_origin=beginning, ele_origin=beginning
+coll02x: coll00, superimpose, ref = rte_pip19, offset=-3.0, ref_origin=center, ele_origin=center
+cor09: cor00, superimpose, ref = rte_pip19, offset=-0.6, ref_origin=end, ele_origin=end
+flag07: flag00, superimpose, ref = rte_pip19, offset=-0.2, ref_origin=end, ele_origin=end
+
+bpm10: bpm00, superimpose, ref = rte_pip20, offset=0.2, ref_origin=beginning, ele_origin=beginning
+cor10: cor00, superimpose, ref = rte_pip20, offset=0.6, ref_origin=beginning, ele_origin=beginning
+
+bpm11: bpm00, superimpose, ref = rte_pip23, offset=0.2, ref_origin=beginning, ele_origin=beginning
+cor11: cor00, superimpose, ref = rte_pip23, offset=0.6, ref_origin=beginning, ele_origin=beginning
+
+coll01e: coll00, superimpose, ref = rte_pip31, offset=-0.6, ref_origin=end, ele_origin=end
+bpm12: bpm00, superimpose, ref = rte_pip31, offset=-0.2, ref_origin=end, ele_origin=end
+
+bpm13: bpm00, superimpose, ref = rte_pip32, offset=0.2, ref_origin=beginning, ele_origin=beginning
+cor12: cor00, superimpose, ref = rte_pip32, offset=0.6, ref_origin=beginning, ele_origin=beginning
+
+cur02: cur00, superimpose, ref = rte_pip32, offset=-0.6, ref_origin=end, ele_origin=end
+flag08: flag00, superimpose, ref = rte_pip32, offset=-0.2, ref_origin=end, ele_origin=end
+
+bpm14: bpm00, superimpose, ref = rte_pip33, offset=0.2, ref_origin=beginning, ele_origin=beginning
+cor13: cor00, superimpose, ref = rte_pip34, offset=0.4, ref_origin=beginning, ele_origin=beginning
+
+bpm15: bpm00, superimpose, ref = esr.il.pip02, offset=-0.2, ref_origin=end, ele_origin=end
+
+
+!-------------------------------------------------------
+! Lines
+!-------------------------------------------------------
+
+RTE_FRONT: line = ( rte_QUA01, rte_PIP03, rte_QUA02, rte_PIP04, rte_QUA03, rte_PIP05, rte_QUA04, rte_PIP06, rte_QUA05, rte_PIP07, rte_DIP01, rte_PIP08 )
+
+RTE_FRONT_MATCH: line = ( rte_qua06, rte_pip09, rte_qua07, rte_pip10, rte_qua08, rte_pip11, rte_qua09, rte_pip12, rte_qua10, rte_pip13, rte_qua11, rte_pip14 )
+
+RTE_FODO: line = ( QD_BATES, DR_QUAD, QD_BATES, DR_QUAD, QD_BATES,
+   rte_pip15, QF_BATES, DR_QUAD, QF_BATES, DR_QUAD, QF_BATES,
+   rte_pip16, QD_BATES, DR_QUAD, QD_BATES, DR_QUAD, QD_BATES,
+   rte_pip17, QF_BATES, DR_QUAD, QF_BATES, DR_QUAD, QF_BATES,
+   rte_pip18, QD_BATES, DR_QUAD, QD_BATES, DR_QUAD, QD_BATES,
+   rte_pip19, QF_BATES, DR_QUAD, QF_BATES, DR_QUAD, QF_BATES )
+
+RTE_END_MATCH: line = ( rte_pip20, rte_qua12, rte_pip21, rte_qua13, rte_pip22, rte_qua14, rte_pip23, rte_qua15, rte_pip24, rte_qua16, rte_pip25, rte_qua17, rte_pip26 ) 
+
+
+RTE_COMPLETE: line = ( RTE, RTE_FRONT, RTE_FRONT_MATCH, RTE_FODO, RTE_END_MATCH, esr_il )
+
+
+
